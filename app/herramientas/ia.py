@@ -559,6 +559,8 @@ def error_opencode_log(linea: str) -> str | None:
     """Errores de disponibilidad emitidos por el CLI fuera del stream JSON."""
     if not (re.search(r'level=ERROR\b', linea) or re.match(r'^\s*Error:', linea)):
         return None
+    if re.search(r'\bsmall=true\b|\bagent=(?:title|summary|summarize)\b', linea):
+        return None  # Un título auxiliar fallido no invalida la producción principal.
     match = re.search(r'Free usage limit reached|rate.limit|quota|usage.limit|Model (?:unavailable|not found)|'
                       r'ProviderModelNotFoundError|Unauthorized|Forbidden|invalid.api.key|service.unavailable|overloaded',
                       linea, re.I)

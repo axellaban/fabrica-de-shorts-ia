@@ -21,6 +21,9 @@ class RescateOpenCode(unittest.TestCase):
     def test_modelo_retirado_se_detecta(self):
         self.assertIn('Model unavailable', ia.error_opencode_log('Error: Model unavailable'))
 
+    def test_error_de_titulo_auxiliar_no_corta_el_trabajo_principal(self):
+        self.assertIsNone(ia.error_opencode_log('level=ERROR small=true agent=title error="Free usage limit reached"'))
+
     def test_catalogo_descubierto_llega_al_adaptador(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'catalogo.json'
