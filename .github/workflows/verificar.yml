@@ -30,6 +30,8 @@ jobs:
           .venv/bin/python scripts/probar_opencode.py
       - name: Rescate gratuito simulado
         run: .venv/bin/python app/panel/pruebas/prueba_rescate.py
+      - name: Rescate con procesos reales y MP4
+        run: .venv/bin/python app/panel/pruebas/prueba_rescate_proceso.py
       - name: Acceso al panel con datos nuevos
         run: .venv/bin/python app/panel/pruebas/prueba_alta.py
       - name: Archivos públicos

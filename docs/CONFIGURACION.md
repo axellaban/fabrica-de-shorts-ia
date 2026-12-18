@@ -26,8 +26,9 @@ el modelo y la cadena que ya configuraste. Se cambian en el panel o en los ajust
 Si la consulta no fue posible, comprobá el modelo antes de producir.
 Un modelo puede figurar activo y tener agotado el cupo gratuito. Si aparece
 `Free usage limit reached`, el CLI está instalado pero el proveedor no está
-aceptando generaciones gratuitas en ese momento. Esperá a que se restablezca
-el cupo o elegí un servicio que ya tengas contratado. El instalador no contrata
+aceptando esa generación. El supervisor prueba los demás gratuitos de la cadena.
+Sólo si se agotan todos, espera la siguiente ronda o pide que elijas un servicio
+al que ya tengas acceso. El instalador no contrata
 OpenCode Go ni cambia a modelos pagos.
 Los IDs de modelos reflejan el catálogo de esta versión, no garantizan acceso
 actual ni gratuidad perpetua. Verificá el catálogo y tu cuenta antes de producir.
@@ -46,8 +47,26 @@ está en `datos/panel/ajustes.json`, sección `produccion.rescate_gratis`:
 Al fallar o quedar sin avances, elige el siguiente gratuito y prefiere uno que
 no use otro video. Registra `modelos_previos`, el motivo y `ESTADO.md` y empieza
 una sesión nueva. No rota automáticamente trabajos de otros proveedores.
+El panel debe permanecer ejecutándose: su supervisor es quien realiza el cambio.
+Llamar al CLI `opencode.py` directamente sólo ejecuta ese modelo; no usa la cola.
+
+Los modelos nuevos descubiertos al instalar también llegan al catálogo del panel
+y a la cadena, aunque no existieran cuando se publicó esta versión. Los errores
+de disponibilidad emitidos por stderr se registran y cortan la sesión; ante un
+rechazo explícito se puede rotar tras cinco segundos, sin esperar al atasco.
+Las sesiones mudas y demás fallos mantienen el intervalo mínimo de dos minutos.
 Si la cadena gratuita ya no está disponible, actualizala; no usar modelos pagos
-como sustitución silenciosa. Las pruebas de rescate usan simulaciones, no créditos.
+como sustitución silenciosa.
+
+```bash
+.venv/bin/python app/panel/pruebas/prueba_rescate.py
+.venv/bin/python app/panel/pruebas/prueba_rescate_proceso.py
+```
+
+La primera prueba simula estados. La segunda ejecuta la cola, el orquestador y
+procesos reales, provoca un rechazo y verifica que el siguiente conserve los
+archivos y termine un MP4 con audio. Sus CLIs son simulados y no consume créditos;
+no debe confundirse con una producción completa contra un proveedor real.
 
 ## Voz y sonido
 

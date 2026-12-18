@@ -16,6 +16,7 @@ def main():
     assert exe.is_file(), 'Falta instalar OpenCode local'
     env = entorno_opencode()
     for command, expected in [(['--version'], ['1.19.6']),
+                              (['--help'], ['--print-logs', '--log-level']),
                               (['run', '--help'], ['--format', '--dir', '--model', '--session'])]:
         r = subprocess.run([str(exe), *command], env=env, cwd=ROOT, capture_output=True, text=True, timeout=30)
         assert r.returncode == 0

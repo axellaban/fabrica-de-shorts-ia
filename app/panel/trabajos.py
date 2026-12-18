@@ -483,7 +483,12 @@ class Trabajos:
             reciente = max(float(t.get("lanzado") or 0), float(t.get("acabado") or 0), float(r.get("ultimo") or 0))
             if estado != "atascado" and ahora - reciente > aj["ventana_h"] * 3600:
                 continue                                   # un fallo viejo (de antes de esta regla o abandonado): no se resucita
-            if r.get("rendido") or ahora - float(r.get("ultimo") or 0) < RESCATE_ENTRE_S:
+            sesiones = lineas_json(VIDEOS / n / 'sesiones.jsonl')
+            ultima = sesiones[-1] if sesiones else {}
+            rechazo = (estado in ('error', 'sin_cupo') and ultima.get('modelo') == actual
+                       and ultima.get('disponibilidad') is True)
+            intervalo = 5 if rechazo else RESCATE_ENTRE_S
+            if r.get("rendido") or ahora - float(r.get("ultimo") or 0) < intervalo:
                 continue
             if not r:
                 r = {"ronda": 1, "inicio": ahora, "probados": []}
@@ -733,6 +738,8 @@ class Trabajos:
         def apaga():
             # las máquinas de ese vídeo: la de guardia (la que pinta sus fotos) y las que se quedaran cogidas; limpiar respeta
             # las que usa otro vídeo vivo
+            if os.environ.get('FABRICA_SIN_MAQUINAS') == '1':
+                return
             corre([PYTHON, HERRAMIENTAS / "manos.py", "guardia-fin", n], timeout=120)
             corre([PYTHON, HERRAMIENTAS / "manos.py", "limpiar"], timeout=300)
 

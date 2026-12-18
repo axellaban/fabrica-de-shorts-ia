@@ -151,6 +151,30 @@ MODELOS: dict[str, dict] = {
     },
 }
 
+def incorpora_gratis_opencode(ruta: Path | None = None) -> list[str]:
+    """Incorpora el catálogo gratuito comprobado por el instalador, sin IDs pagos."""
+    ruta = ruta or Path(__file__).resolve().parents[2] / 'datos/panel/modelos-opencode.json'
+    try:
+        modelos = json.loads(ruta.read_text()).get('modelos_gratis', [])
+    except (OSError, ValueError, AttributeError):
+        return []
+    if not isinstance(modelos, list):
+        return []
+    incorporados = []
+    for slug in modelos:
+        if not isinstance(slug, str) or not re.fullmatch(r'opencode/[\w.-]+-free', slug):
+            continue
+        ident = 'opencode:' + slug
+        MODELOS.setdefault(ident, {'nombre': 'OpenCode · ' + slug.split('/')[1], 'proveedor': 'opencode',
+                                  'cupo': 'externo', 'lema': 'Gratuito según el catálogo consultado al instalar',
+                                  'detalle': 'Disponibilidad sujeta al cupo del proveedor.'})
+        incorporados.append(ident)
+    return incorporados
+
+
+incorpora_gratis_opencode()
+
+
 PROVEEDORES_INFO: dict[str, dict] = {
     "agy": {
         "nombre": "Antigravity",
@@ -520,7 +544,7 @@ def comando_producir(modelo: str, esfuerzo: str | None, retomar: str | None, rai
         return _permisos(cmd), prompt
 
     if prov == "opencode":
-        cmd = [exe, "run", "--format", "json", "--dir", str(raiz)]
+        cmd = [exe, "--print-logs", "--log-level", "ERROR", "run", "--format", "json", "--dir", str(raiz)]
         if m:
             cmd += ["-m", m]
         if retomar:
@@ -529,6 +553,16 @@ def comando_producir(modelo: str, esfuerzo: str | None, retomar: str | None, rai
         return _permisos(cmd), None
 
     raise RuntimeError(f"Proveedor de IA desconocido: {prov}")
+
+
+def error_opencode_log(linea: str) -> str | None:
+    """Errores de disponibilidad emitidos por el CLI fuera del stream JSON."""
+    if not (re.search(r'level=ERROR\b', linea) or re.match(r'^\s*Error:', linea)):
+        return None
+    match = re.search(r'Free usage limit reached|rate.limit|quota|usage.limit|Model (?:unavailable|not found)|'
+                      r'ProviderModelNotFoundError|Unauthorized|Forbidden|invalid.api.key|service.unavailable|overloaded',
+                      linea, re.I)
+    return linea[match.start():].strip()[:400] if match else None
 
 
 def normaliza_evento(prov: str, ev: dict) -> dict | None:

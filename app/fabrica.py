@@ -46,6 +46,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import signal
 import shutil
 import subprocess
 import sys
@@ -357,7 +358,10 @@ def _mata(p: subprocess.Popen) -> None:
     if os.name == "nt":
         subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
     else:
-        p.kill()
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
 
 
 def _corta(texto: str, n: int) -> str:
@@ -630,6 +634,7 @@ def producir() -> int:
         with registro.open("w", encoding="utf-8") as crudo, (video / "progreso.log").open("a", encoding="utf-8") as progreso:
             progreso.write(f"\n===== sesión {n} · {datetime.now():%Y-%m-%d %H:%M:%S} · {modelo} =====\n")
             p = subprocess.Popen(cmd, cwd=RAIZ, env=env_sesion,
+                                 start_new_session=os.name != 'nt',
                                  stdin=subprocess.PIPE if texto_stdin is not None else subprocess.DEVNULL,
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
             assert p.stdout
@@ -640,13 +645,21 @@ def producir() -> int:
             sesion_id = None
             ultima_linea = [time.time()]
             callado = [False]
+            fuera_de_tiempo = [False]
 
-            def vigila_el_silencio(p=p, limites=limites, ultima_linea=ultima_linea, callado=callado) -> None:
+            def vigila_el_silencio(p=p, limites=limites, ultima_linea=ultima_linea, callado=callado,
+                                  vencimiento=t0 + max_s, fuera_de_tiempo=fuera_de_tiempo) -> None:
                 # Rechazado por un límite, el CLI puede no acabar y quedarse esperando él solo: el vídeo parecería atascado,
                 # con su máquina alquilada encendida. Si lleva un rato callado desde el rechazo, se corta: la espera la
                 # lleva la fábrica (y si sigue trabajando, con uso extra por ejemplo, no se toca)
                 while p.poll() is None:
                     time.sleep(min(5.0, max(0.2, SILENCIO_TRAS_RECHAZO / 4)))
+                    if p.poll() is not None:
+                        return
+                    if time.time() > vencimiento:
+                        fuera_de_tiempo[0] = True
+                        _mata(p)
+                        return
                     r = limites.rechazo
                     if r and time.time() - max(float(r.get("visto") or 0), ultima_linea[0]) > SILENCIO_TRAS_RECHAZO:
                         callado[0] = True
@@ -663,6 +676,15 @@ def producir() -> int:
                 except ValueError:
                     crudo.write(linea)
                     crudo.flush()
+                    rechazo = ia.error_opencode_log(linea) if prov == 'opencode' else None
+                    if rechazo:
+                        final = {'type': 'result', 'subtype': 'disponibilidad', 'is_error': True,
+                                 'disponibilidad': True, 'result': rechazo}
+                        crudo.write(json.dumps(final, ensure_ascii=False) + '\n')
+                        progreso.write(f'{datetime.now():%H:%M:%S} proveedor no disponible: {rechazo}\n')
+                        progreso.flush()
+                        _mata(p)
+                        break
                     continue
                 ev = ia.normaliza_evento(prov, ev_crudo)
                 if not ev:
@@ -685,6 +707,10 @@ def producir() -> int:
                     if not ev.get("result") and ultimo_texto:
                         ev["result"] = ultimo_texto[-400:]
                     final = ev
+                    if prov == 'opencode' and ev.get('is_error'):
+                        final['disponibilidad'] = True
+                        _mata(p)
+                        break
                 if ev.get("type") == "rate_limit_event":
                     limites.mira(ev.get("rate_limit_info") or {})
                 if time.time() - t0 > max_s:
@@ -708,7 +734,9 @@ def producir() -> int:
                                        f"{(time.time() - ultima_buena) / 60:.0f} min\n")
                         progreso.flush()
             p.wait()
-            if callado[0] and not final:
+            if fuera_de_tiempo[0]:
+                final = {'subtype': 'cortado', 'is_error': True, 'result': f'cortado a los {max_s // 60} min'}
+            elif callado[0] and not final:
                 final = {"subtype": "cortado", "is_error": True,
                          "result": "cortado: usage limit (rechazó una petición y se quedó esperando)"}
             elif not final and p.returncode == 0:
@@ -736,7 +764,8 @@ def producir() -> int:
                 "cupo_despues": c_despues, "fable_antes": antes.get("fable"), "fable_despues": despues.get("fable"),
                 "turnos": final.get("num_turns"), "coste_api_usd": propio, "coste_api_acumulado": acumulado,
                 "conversacion": sesion_id, "fin": final.get("subtype"),
-                "error": bool(final.get("is_error")), "resultado": str(final.get("result") or "")[:400]}
+                "error": bool(final.get("is_error")), "disponibilidad": bool(final.get('disponibilidad')),
+                "resultado": str(final.get("result") or "")[:400]}
         with libro.open("a", encoding="utf-8") as f:
             f.write(json.dumps(fila, ensure_ascii=False) + "\n")
         print(f"[{datetime.now():%H:%M:%S}] {nombre}: sesión {n} acabó ({fila['fin']}) en {fila['minutos']} min, {fila['turnos']} turnos"
@@ -755,8 +784,8 @@ def producir() -> int:
             i_cuenta, retomar = i_cuenta + 1, None
             intento -= 1                                 # parar por un límite no gasta un intento: no ha fallado el vídeo
             continue
-        if not es_claude and fila["error"] and SIN_CUPO.search(str(final.get("result") or "")):
-            print(f"    {ia.nombre_modelo(modelo)} llegó a su límite de uso: paro sin reintentar en bucle.", flush=True)
+        if not es_claude and fila["error"] and (fila['disponibilidad'] or SIN_CUPO.search(str(final.get("result") or ""))):
+            print(f"    {ia.nombre_modelo(modelo)} no puede continuar: paro esta sesión para que el supervisor pruebe el siguiente gratuito.", flush=True)
             break
         # acabó su turno sin pasar la puerta (casi siempre, «a la espera» de algo): se le dice y sigue en la misma conversación
         print(f"    acabó sin pasar la puerta {hasta}: «{fila['resultado'][:140]}». Se retoma", flush=True)

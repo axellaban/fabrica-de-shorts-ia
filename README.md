@@ -7,6 +7,11 @@ personajes, agrega sonido y exporta un video vertical. Podés revisar el resulta
 y pedirle a un asistente con Computer Use que lo programe en YouTube Shorts,
 Instagram Reels y TikTok.
 
+[![Arquitectura de la fábrica: idea, equipo de IA, cambio automático de modelos, revisión humana y publicación](docs/assets/arquitectura.png)](docs/assets/arquitectura.png)
+
+[Ver en grande](docs/assets/arquitectura.png) · [SVG](docs/assets/arquitectura.svg) ·
+[Editar en Excalidraw](docs/assets/arquitectura.excalidraw).
+
 ## Instalación con tu asistente
 
 Copiá y pegá este prompt en **Codex, Claude Code u otro asistente con acceso a
@@ -15,7 +20,7 @@ pero no instalar por sí solo.
 
 > Mirá este repositorio: https://github.com/axellaban/fabrica-de-shorts-ia.
 > Instalalo localmente en la carpeta que te indique. Leé el README y AGENTS.md,
-> detectá mi sistema e instalá las dependencias. Guiame para conectar mis cuentas
+> detectá mi sistema e instalá las dependencias, incluido OpenCode local. Guiame para conectar mis cuentas
 > y elegir modelo y voz, sin pedirme claves por chat. Corré el diagnóstico y la
 > demo, mostrame el resultado y resolvé lo que falle. Preguntame sólo lo que falte.
 > No gastes dinero ni publiques videos sin mi autorización.
@@ -91,7 +96,9 @@ del acceso que tenga tu cuenta. Los modelos gratuitos
 pueden cambiar o dejar de estar disponibles; no se garantiza acceso ilimitado.
 Que un modelo aparezca en el catálogo no confirma que tenga cupo para generar.
 Ante `Free usage limit reached`, hace falta esperar disponibilidad o conectar
-un proveedor propio con acceso. La instalación y la demo se pueden comprobar
+un proveedor propio con acceso **si todos los gratuitos de la cadena rechazan**.
+Un rechazo de un modelo hace que el supervisor pruebe el siguiente gratuito;
+no significa que todos estén agotados. La instalación y la demo se pueden comprobar
 sin consumir créditos de IA.
 
 [Configurar modelos, voz y permisos](docs/CONFIGURACION.md).
