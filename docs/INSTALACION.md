@@ -20,6 +20,9 @@ Windows: usar WSL2 con Ubuntu. No se certifica instalación nativa de Windows.
 Cloná el repositorio en una carpeta nueva y ejecutá allí `python3 instalar.py`.
 El instalador crea `.venv/`, instala `requirements.txt`, ejecuta `npm ci` cuando
 hay lockfile, genera el kit inicial de sonido y comprueba dependencias.
+`npm ci` instala tanto HyperFrames como **OpenCode 1.19.6 dentro del proyecto**.
+El instalador ejecuta su binario local para comprobar la versión y consulta el
+catálogo público de modelos. No copia sesiones globales ni inicia un login.
 Si ya usás un Chrome compatible, se reutiliza; en otro caso prepara Chromium
 con HyperFrames. `--sin-navegador` omite esa descarga.
 
@@ -31,6 +34,7 @@ Creá una contraseña local. No publiques ese puerto en Internet.
 
 ```bash
 .venv/bin/python diagnostico.py
+.venv/bin/python scripts/probar_opencode.py
 .venv/bin/python prueba_demo.py
 ```
 
@@ -38,6 +42,10 @@ La demo usa la plantilla, toma una imagen y exporta cuatro segundos verticales
 en `datos/demo-motor/demo.mp4`. No es un short terminado y no prueba una cuenta
 de IA, la locución ni el login de redes. Mostrá el resultado y luego probá la
 voz elegida y un primer encargo con las cuentas del usuario.
+La comprobación de OpenCode verifica instalación, argumentos compatibles,
+detección por la fábrica y separación de sus datos. No genera contenido ni
+consume créditos. Para una respuesta real de prueba, usar sólo un modelo cuyo
+catálogo informe costo cero y dejar claro el alcance de esa verificación.
 
 No ejecutar generaciones pagas, instalar extensiones ni contratar servicios
 por el solo hecho de que un diagnóstico diga que son opcionales.

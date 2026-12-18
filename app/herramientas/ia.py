@@ -253,6 +253,11 @@ def binario(prov: str) -> str | None:
     if not info:
         return None
     ruta = os.environ.get(info["env_bin"])
+    if not ruta and prov in ("opencode", "mlx_local"):
+        local = Path(__file__).resolve().parents[2] / "node_modules/.bin"
+        local /= "opencode.cmd" if os.name == "nt" else "opencode"
+        if local.is_file():
+            ruta = str(local)
     if not ruta and prov == "codex":
         # Instalación aislada y versionada de la fábrica: el CLI global puede
         # tener un catálogo viejo que rechaza modelos disponibles para la cuenta.
@@ -341,6 +346,9 @@ def _entorno_base(prov: str, cuenta_claude: Path | None = None, modelo: str = ""
     env["PYTHONUTF8"] = "1"
     if raiz is not None:
         env["FABRICA_RAIZ"] = str(raiz)
+    if prov == "opencode":
+        from entorno_opencode import aislar_opencode
+        env = aislar_opencode(env, Path(__file__).resolve().parents[2])
     return env
 
 

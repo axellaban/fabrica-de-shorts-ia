@@ -6,7 +6,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
-from entorno import RAIZ, entorno, node_dir
+from entorno import RAIZ, entorno, entorno_opencode, node_dir, opencode_local
 
 
 def main():
@@ -17,6 +17,12 @@ def main():
               'NumPy': bool(find_spec('numpy')), 'Edge TTS': bool(find_spec('edge_tts')),
               'HyperFrames 0.8.61': (RAIZ / 'node_modules/hyperframes/package.json').is_file(),
               'Motor 3D': (RAIZ / 'app/motor/vendor/three.module.min.js').is_file()}
+    try:
+        cli = subprocess.run([str(opencode_local()), '--version'], capture_output=True, text=True,
+                             env=entorno_opencode(), timeout=20)
+        checks['OpenCode local 1.19.6'] = cli.returncode == 0 and cli.stdout.strip() == '1.19.6'
+    except (OSError, subprocess.TimeoutExpired):
+        checks['OpenCode local 1.19.6'] = False
     c = sqlite3.connect(':memory:')
     try:
         c.execute('create virtual table prueba using fts5(texto)')

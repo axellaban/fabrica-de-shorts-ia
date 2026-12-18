@@ -8,6 +8,8 @@
 3. Instalar en una carpeta nueva, sin mezclar otra fábrica ni sobrescribirla.
 4. Preparar Python, Node y FFmpeg; ejecutar `instalar.py`. Ejecutar
    `.venv/bin/python diagnostico.py` y resolver los faltantes concretos.
+   OpenCode se instala localmente con las dependencias. Verificarlo mediante
+   `.venv/bin/python scripts/probar_opencode.py`; no exigir una instalación global.
 5. Abrir el panel en localhost. Guiar el login y la configuración privada de
    claves. Cada usuario aporta sus cuentas.
 6. Ejecutar `prueba_demo.py` y mostrar el resultado. Diferenciar demo técnica,

@@ -17,11 +17,17 @@ jobs:
           node-version: '22'
           cache: npm
       - name: FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
       - name: Instalar desde cero
         run: python instalar.py --sin-navegador
       - name: Modelos y voz sin cuentas
         run: .venv/bin/python -m unittest discover -s app/herramientas/pruebas
+      - name: Instalación y selección gratuita de OpenCode
+        run: |
+          .venv/bin/python -m unittest discover -s tests
+          .venv/bin/python scripts/probar_opencode.py
       - name: Rescate gratuito simulado
         run: .venv/bin/python app/panel/pruebas/prueba_rescate.py
       - name: Acceso al panel con datos nuevos

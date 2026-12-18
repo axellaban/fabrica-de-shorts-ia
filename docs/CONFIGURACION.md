@@ -7,18 +7,28 @@ instalación, autenticación y acceso propio a los modelos.
 
 - Codex: instalar el CLI oficial de OpenAI y ejecutar `codex login`.
 - Claude Code: instalarlo desde su documentación y ejecutar `claude auth login`.
-- OpenCode: el adaptador de esta versión usa el CLI v1, probado con
-  `opencode-ai@1.19.6`. La versión v2 tiene otra distribución: comprobar
-  compatibilidad antes de reemplazarlo.
+- OpenCode: **ya lo instala `instalar.py` localmente**, usando el CLI v1
+  `opencode-ai@1.19.6` fijado en el lockfile. Para ejecutar su CLI con los datos
+  de esta fábrica: `python3 opencode.py <comando>`. La versión v2 tiene otra
+  distribución: comprobar compatibilidad antes de reemplazarlo.
 - Otros proveedores del catálogo: opcionales, requieren su CLI compatible.
 
-Los CLIs se pueden instalar en `datos/herramientas/<proveedor>-cli/` mediante
+Los otros CLIs se pueden instalar en `datos/herramientas/<proveedor>-cli/` mediante
 `npm install --prefix <carpeta> <paquete>`. Para Codex, la fábrica detecta la
 instalación local en `datos/herramientas/codex-cli/node_modules/.bin/codex`.
 También acepta rutas explícitas `FABRICA_CODEX_BIN`, `FABRICA_CLAUDE_BIN`,
 `FABRICA_OPENCODE_BIN` y `FABRICA_AGY_BIN`.
 
-El modelo inicial es Codex automático, esfuerzo alto. Se cambia en el panel.
+El modelo inicial se elige del catálogo gratuito activo de OpenCode al instalar.
+La consulta exige soporte de herramientas y costo de entrada/salida cero informado
+por el proveedor. No realiza una generación. En una reinstalación se conservan
+el modelo y la cadena que ya configuraste. Se cambian en el panel o en los ajustes.
+Si la consulta no fue posible, comprobá el modelo antes de producir.
+Un modelo puede figurar activo y tener agotado el cupo gratuito. Si aparece
+`Free usage limit reached`, el CLI está instalado pero el proveedor no está
+aceptando generaciones gratuitas en ese momento. Esperá a que se restablezca
+el cupo o elegí un servicio que ya tengas contratado. El instalador no contrata
+OpenCode Go ni cambia a modelos pagos.
 Los IDs de modelos reflejan el catálogo de esta versión, no garantizan acceso
 actual ni gratuidad perpetua. Verificá el catálogo y tu cuenta antes de producir.
 

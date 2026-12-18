@@ -21,6 +21,7 @@ def main():
         raise SystemExit('Falta Node.js 22 o posterior. Instalalo desde nodejs.org y volvé a ejecutar este archivo.')
     if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
         raise SystemExit('Falta FFmpeg. macOS: brew install ffmpeg. Ubuntu: sudo apt install ffmpeg.')
+    nueva = not (RAIZ / 'datos/panel/ajustes.json').exists()
     preparar_carpetas()
     if not python_local().is_file():
         venv.EnvBuilder(with_pip=True).create(RAIZ / '.venv')
@@ -35,8 +36,18 @@ def main():
     for step in steps:
         print('Instalando:', ' '.join(Path(x).name if '/' in x else x for x in step), flush=True)
         subprocess.run(step, cwd=RAIZ, env=env, check=True)
+    from entorno import entorno_opencode, opencode_local
+    subprocess.run([str(opencode_local()), '--version'], cwd=RAIZ, env=entorno_opencode(), check=True)
+    modelo_cmd = [str(python_local()), str(RAIZ / 'scripts/modelos_opencode.py')]
+    if nueva:
+        modelo_cmd.append('--nueva-instalacion')
+    catalogo = subprocess.run(modelo_cmd, cwd=RAIZ, env=env)
     subprocess.run([str(python_local()), str(RAIZ / 'diagnostico.py')], cwd=RAIZ, env=env, check=True)
-    print('\nInstalado. Ejecutá: python3 iniciar.py\nDespués elegí y conectá tu proveedor de IA en el panel.')
+    print('\nInstalado con OpenCode local. Ejecutá: python3 iniciar.py')
+    if catalogo.returncode:
+        print('Pendiente: comprobar un modelo accesible. No se validó la generación de IA.')
+    else:
+        print('Catálogo gratuito consultado. Podés cambiar de modelo o conectar otro proveedor en el panel.')
 
 
 if __name__ == '__main__':

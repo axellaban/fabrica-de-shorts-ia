@@ -10,6 +10,15 @@ from functools import lru_cache
 RAIZ = Path(__file__).resolve().parent
 
 
+def opencode_local():
+    return RAIZ / 'node_modules' / '.bin' / ('opencode.cmd' if os.name == 'nt' else 'opencode')
+
+
+def entorno_opencode():
+    from app.herramientas.entorno_opencode import aislar_opencode
+    return aislar_opencode(entorno(), RAIZ)
+
+
 def python_local():
     return RAIZ / '.venv' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
 
@@ -41,6 +50,8 @@ def entorno():
     e['MANOS_SSH_KEY'] = str(RAIZ / 'datos/ssh/vast_ed25519')
     e['FABRICA_SONIDOS'] = str(RAIZ / 'datos/sonidos')
     e['PYTHONUTF8'] = '1'
+    if opencode_local().is_file():
+        e.setdefault('FABRICA_OPENCODE_BIN', str(opencode_local()))
     e.pop('FABRICA_SIN_CLAVE', None)
     chrome = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
     if chrome.is_file():
@@ -70,7 +81,7 @@ def preparar_carpetas():
             link.symlink_to(Path('..') / 'datos' / name, target_is_directory=True)
     settings = RAIZ / 'datos/panel/ajustes.json'
     if not settings.exists():
-        settings.write_text(json.dumps({'produccion': {'modelo': 'codex:auto@high', 'idioma': 'es-AR', 'paralelo': 1,
+        settings.write_text(json.dumps({'produccion': {'modelo': 'opencode:opencode/deepseek-v4.1-flash-free', 'idioma': 'es-AR', 'paralelo': 1,
                                                        'revisar': True, 'voces': {'es-AR': 'tomas'}}}, indent=2) + '\n')
     keys = RAIZ / 'app/claves.env'
     if not keys.exists():

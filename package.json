@@ -4,5 +4,5 @@
   "private": true,
   "description": "Fábrica local de shorts animados con revisión humana",
   "engines": { "node": ">=22" },
-  "devDependencies": { "hyperframes": "0.8.61" }
+  "devDependencies": { "hyperframes": "0.8.61", "opencode-ai": "1.19.6" }
 }

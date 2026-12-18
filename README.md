@@ -54,6 +54,23 @@ Abrí **http://127.0.0.1:8420**, creá la contraseña y conectá tu proveedor de
 El instalador usa `.venv/` y `node_modules/` dentro del proyecto, crea datos
 nuevos y conserva la configuración si volvés a ejecutarlo.
 
+**OpenCode también se instala automáticamente y de forma local**, en
+`node_modules/`; no hace falta una instalación global. La versión compatible
+está fijada en `package-lock.json`. Sus sesiones, caché y configuración viven
+en `datos/opencode/`, fuera de Git y separados de otras instalaciones.
+
+En una instalación nueva, el instalador consulta el catálogo de OpenCode, elige
+un modelo gratuito activo con herramientas y prepara el cambio automático entre
+los gratuitos disponibles. Si la consulta falla, avisa que falta elegir o
+comprobar el modelo; no da una generación por probada ni pasa a uno pago.
+
+Para usar el OpenCode de este proyecto desde la terminal:
+
+```bash
+python3 opencode.py --version
+python3 opencode.py models opencode --verbose
+```
+
 ```bash
 .venv/bin/python diagnostico.py
 .venv/bin/python prueba_demo.py
@@ -69,8 +86,13 @@ sesiones, cuentas sociales, proyectos, videos ni historial de uso.
 
 La voz inicial usa Edge TTS, un servicio online sin clave. ElevenLabs y Cartesia
 son opcionales. El render es local por defecto; Vast.ai es opcional y pago.
-La IA depende del CLI y del acceso que tenga tu cuenta. Los modelos gratuitos
+OpenCode local queda incluido. Otros CLIs y proveedores son opcionales y dependen
+del acceso que tenga tu cuenta. Los modelos gratuitos
 pueden cambiar o dejar de estar disponibles; no se garantiza acceso ilimitado.
+Que un modelo aparezca en el catálogo no confirma que tenga cupo para generar.
+Ante `Free usage limit reached`, hace falta esperar disponibilidad o conectar
+un proveedor propio con acceso. La instalación y la demo se pueden comprobar
+sin consumir créditos de IA.
 
 [Configurar modelos, voz y permisos](docs/CONFIGURACION.md).
 
