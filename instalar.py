@@ -1,0 +1,43 @@
+"""Instala dependencias dentro del proyecto. No configura cuentas ni compra servicios."""
+from pathlib import Path
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import venv
+from entorno import RAIZ, entorno, node_dir, preparar_carpetas, python_local
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--sin-navegador', action='store_true', help='No descargar Chromium (si ya usás Chrome)')
+    args = p.parse_args()
+    if sys.version_info < (3, 12):
+        raise SystemExit('Hace falta Python 3.12 o posterior.')
+    if os.name == 'nt':
+        raise SystemExit('Usá WSL2 con Ubuntu. La instalación pública se prueba en macOS y Linux.')
+    if not node_dir():
+        raise SystemExit('Falta Node.js 22 o posterior. Instalalo desde nodejs.org y volvé a ejecutar este archivo.')
+    if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
+        raise SystemExit('Falta FFmpeg. macOS: brew install ffmpeg. Ubuntu: sudo apt install ffmpeg.')
+    preparar_carpetas()
+    if not python_local().is_file():
+        venv.EnvBuilder(with_pip=True).create(RAIZ / '.venv')
+    env = entorno()
+    steps = [
+        [str(python_local()), '-m', 'pip', 'install', '-r', str(RAIZ / 'requirements.txt')],
+        ['npm', 'ci' if (RAIZ / 'package-lock.json').is_file() else 'install', '--no-audit', '--no-fund'],
+        [str(python_local()), str(RAIZ / 'scripts/sonidos_iniciales.py')],
+    ]
+    if not args.sin_navegador and not env.get('HYPERFRAMES_BROWSER_PATH'):
+        steps.append(['npx', '--no-install', 'hyperframes', 'browser', 'ensure'])
+    for step in steps:
+        print('Instalando:', ' '.join(Path(x).name if '/' in x else x for x in step), flush=True)
+        subprocess.run(step, cwd=RAIZ, env=env, check=True)
+    subprocess.run([str(python_local()), str(RAIZ / 'diagnostico.py')], cwd=RAIZ, env=env, check=True)
+    print('\nInstalado. Ejecutá: python3 iniciar.py\nDespués elegí y conectá tu proveedor de IA en el panel.')
+
+
+if __name__ == '__main__':
+    main()

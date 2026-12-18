@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Corto</title>
+    <link rel="stylesheet" href="./motor/fuentes/fuentes.css" />
+    <style>
+      html, body { margin: 0; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    </style>
+  </head>
+  <body>
+    <!-- data-duration manda sobre la duración del vídeo (HyperFrames la lee del HTML). El motor crea sus lienzos dentro. -->
+    <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="4" data-fps="30" data-no-timeline></div>
+    <script type="module" src="./historia.js"></script>
+  </body>
+</html>

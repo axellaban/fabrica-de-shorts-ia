@@ -1,0 +1,106 @@
+# Fábrica de Shorts IA
+
+**De una idea a un short animado, con un panel local y revisión humana.**
+
+La fábrica investiga, escribe el guion, genera la voz, arma escenas con
+personajes, agrega sonido y exporta un video vertical. Podés revisar el resultado
+y pedirle a un asistente con Computer Use que lo programe en YouTube Shorts,
+Instagram Reels y TikTok.
+
+## Instalación con tu asistente
+
+Copiá y pegá este prompt en **Codex, Claude Code u otro asistente con acceso a
+tu computadora**. Un chat sin terminal ni acceso a tus archivos puede guiarte,
+pero no instalar por sí solo.
+
+> Mirá este repositorio: https://github.com/axellaban/fabrica-de-shorts-ia.
+> Instalalo localmente en la carpeta que te indique. Leé el README y AGENTS.md,
+> detectá mi sistema e instalá las dependencias. Guiame para conectar mis cuentas
+> y elegir modelo y voz, sin pedirme claves por chat. Corré el diagnóstico y la
+> demo, mostrame el resultado y resolvé lo que falle. Preguntame sólo lo que falte.
+> No gastes dinero ni publiques videos sin mi autorización.
+
+[Prompt en texto plano](PROMPT-INSTALAR.txt).
+
+## Qué incluye
+
+- Panel local para crear y seguir videos.
+- Director y ayudantes para verificar datos, construir escenas, montar, sonorizar
+  y revisar el resultado.
+- Adaptadores para Codex, Claude Code, OpenCode y otros CLIs compatibles.
+- Cambio automático entre modelos gratuitos configurados cuando una sesión
+  falla o se queda sin avances; el trabajo se retoma desde archivos.
+- Motor 3D sobre three.js y HyperFrames, subtítulos y mezcla con FFmpeg.
+- Kit inicial de sonidos sintetizados localmente. Podés ampliar la biblioteca.
+- Guía de revisión humana y publicación con Computer Use en los tres canales.
+
+## Camino rápido
+
+macOS o Linux. En Windows, usar WSL2 con Ubuntu. Requiere **Python 3.12+,
+Node.js 22+ y FFmpeg**. El asistente puede ayudarte a instalarlos.
+
+```bash
+git clone https://github.com/axellaban/fabrica-de-shorts-ia.git
+```
+
+Desde la carpeta descargada:
+
+```bash
+python3 instalar.py
+python3 iniciar.py
+```
+
+Abrí **http://127.0.0.1:8420**, creá la contraseña y conectá tu proveedor de IA.
+El instalador usa `.venv/` y `node_modules/` dentro del proyecto, crea datos
+nuevos y conserva la configuración si volvés a ejecutarlo.
+
+```bash
+.venv/bin/python diagnostico.py
+.venv/bin/python prueba_demo.py
+```
+
+La demo comprueba el motor y la exportación sin llamar a un modelo, generar voz
+ni alquilar GPU. [Instalación detallada](docs/INSTALACION.md).
+
+## Cuentas, modelos y costos
+
+Cada persona usa **sus propias cuentas**. El repositorio no trae claves,
+sesiones, cuentas sociales, proyectos, videos ni historial de uso.
+
+La voz inicial usa Edge TTS, un servicio online sin clave. ElevenLabs y Cartesia
+son opcionales. El render es local por defecto; Vast.ai es opcional y pago.
+La IA depende del CLI y del acceso que tenga tu cuenta. Los modelos gratuitos
+pueden cambiar o dejar de estar disponibles; no se garantiza acceso ilimitado.
+
+[Configurar modelos, voz y permisos](docs/CONFIGURACION.md).
+
+## Cómo llega a las redes
+
+```mermaid
+flowchart LR
+  I[Idea] --> D[Director de IA]
+  D --> A[Datos · escenas · voz · sonido]
+  A --> V[Video para revisar]
+  V --> H[Vos revisás y aprobás]
+  H --> C[Asistente con Computer Use]
+  C --> Y[YouTube Shorts]
+  C --> R[Instagram Reels]
+  C --> T[TikTok]
+```
+
+La publicación es un procedimiento asistido: el panel no incluye un publicador
+automático ni un navegador conectado a tus cuentas. El asistente debe contar con
+Computer Use, acceso a la máquina y sesiones iniciadas por vos. Conciliá cada
+red antes de subir y verificá la programación después de guardarla.
+
+[Flujo completo de publicación y revisión humana](docs/PUBLICACION.md).
+
+## Privacidad y archivos propios
+
+Los datos locales quedan en `datos/`, las claves opcionales en `app/claves.env`
+y los resultados fuera del historial de Git. No compartas esas carpetas.
+Antes de subir cambios, ejecutá `python3 scripts/verificar_publicacion.py`.
+
+## Licencia
+
+[MIT](LICENSE). Las dependencias conservan [sus licencias y atribuciones](THIRD_PARTY_NOTICES.md).

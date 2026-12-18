@@ -1,0 +1,8 @@
+[
+{"i": 0, "texto": "Hola,", "ini": 0.2, "fin": 0.55},
+{"i": 1, "texto": "esto", "ini": 0.7, "fin": 0.95},
+{"i": 2, "texto": "es", "ini": 1.0, "fin": 1.12},
+{"i": 3, "texto": "una", "ini": 1.16, "fin": 1.34},
+{"i": 4, "texto": "plantilla.", "ini": 1.4, "fin": 2.0},
+{"i": 5, "texto": "¿Empezamos?", "ini": 2.6, "fin": 3.4}
+]

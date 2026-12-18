@@ -1,0 +1,26 @@
+// Plató de dinero al atardecer, en exterior: la plaza de un banco.
+export default {
+  luz: { base: 'atardecer', sol: { az: 52, el: 14 } },
+  cielo: { nubes: 9 },
+  suelo: { textura: { tipo: 'adoquin', color: '#b9aebd' } },
+  fondos: [{ tipo: 'ciudad', distancia: 240, alto: 90, base: -6, luces: true, encendidas: 0.35, color: '#5c5f9c' }],
+  marcas: { puerta: [0, 0, -4.2], plaza: [0.7, 0, -1.4], huida: [-3.2, 0, 2.6] },
+  piezas: [
+    ['banco', { en: [0, 0, -10], id: 'banco' }],
+    ['farola', { en: [-7, 0, -1.2] }],
+    ['farola', { en: [7, 0, -1.2], gira: 180 }],
+    ['carretera', { en: [0, 0.01, 9] }],
+    ['coche', { en: [6.5, 0.02, 7.6], color: '#3a6fd8' }],
+    ['arbol', { en: [-10, 0, -4.5], alto: 6 }],
+    ['arbol', { en: [10, 0, -4.5], alto: 6, semilla: 3 }],
+    ['banco_calle', { en: [-8.6, 0, -0.6], gira: 25 }],
+    ['arbusto', { en: [-4.9, 0, -3.4] }],
+    ['arbusto', { en: [4.9, 0, -3.4], semilla: 2 }],
+    ['edificio', { en: [-24, 0, -17], encendidas: 0.35, gira: 20 }],
+    ['edificio', { en: [23, 0, -19], pisos: 8, encendidas: 0.35, semilla: 5, color: '#cdb9da', gira: -20 }],
+    ['rascacielos', { en: [-10, 0, -70], encendidas: 0.3 }],
+    ['rascacielos', { en: [26, 0, -90], encendidas: 0.3, pisos: 22, color: '#5a4f9a', semilla: 6 }],
+    ['saco_dinero', { en: [-2.4, 0, 0.2], abierto: true }],
+    ['billete', { en: [2.6, 0.02, 1.4], tumbado: true, gira: 30 }],
+  ],
+};

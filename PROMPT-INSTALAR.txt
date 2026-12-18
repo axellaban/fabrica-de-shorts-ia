@@ -1,0 +1,2 @@
+Mirá este repositorio: https://github.com/axellaban/fabrica-de-shorts-ia
+Instalalo localmente en la carpeta que te indique. Leé primero el README y AGENTS.md, detectá mi sistema e instalá las dependencias necesarias. Guiame para conectar mis propias cuentas y elegir modelo y voz, sin pedirme claves por chat. Corré el diagnóstico y la demo, mostrame el resultado y resolvé lo que falle. Preguntame sólo lo que falte. No gastes dinero ni publiques videos sin mi autorización.

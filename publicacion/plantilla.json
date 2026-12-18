@@ -1,0 +1,16 @@
+{
+  "tanda": "ejemplo",
+  "zona_horaria": "ELEGIR_ZONA_IANA",
+  "items": [
+    {
+      "id": "SHORT-001",
+      "archivo": "datos/videos/mi-video/renders/mi-video.mp4",
+      "sha256": null,
+      "titulo": "Completar con el título",
+      "caption": "Completar y conservar los créditos",
+      "youtube": {"cuenta": null, "fecha": null, "estado": "pendiente", "id": null, "url": null, "evidencia": null},
+      "instagram": {"cuenta": null, "fecha": null, "estado": "pendiente", "id": null, "url": null, "evidencia": null},
+      "tiktok": {"cuenta": null, "fecha": null, "estado": "pendiente", "id": null, "url": null, "evidencia": null}
+    }
+  ]
+}

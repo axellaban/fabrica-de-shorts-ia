@@ -1,0 +1,8 @@
+{
+  "name": "fabrica-de-shorts-ia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fábrica local de shorts animados con revisión humana",
+  "engines": { "node": ">=22" },
+  "devDependencies": { "hyperframes": "0.8.61" }
+}
