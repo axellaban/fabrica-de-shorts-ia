@@ -870,10 +870,10 @@ class Estados:
                 return "sin_cupo"
         if abierta:
             return "interrumpido"
-        if hitos[3] and not hitos[4] and not (v / "planos.md").exists():
-            return "revision"
         if ultimo.get("error"):
             return "error"
+        if hitos[3] and not hitos[4] and not (v / "planos.md").exists():
+            return "revision"
         if not filas and not (v / "progreso.log").exists():
             return "borrador"
         return "en_pausa"
