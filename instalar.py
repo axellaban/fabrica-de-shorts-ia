@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 import venv
-from entorno import RAIZ, entorno, node_dir, preparar_carpetas, python_local
+from entorno import RAIZ, entorno_opencode, node_dir, opencode_local, preparar_carpetas, python_local
 
 
 def main():
@@ -22,10 +22,11 @@ def main():
     if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
         raise SystemExit('Falta FFmpeg. macOS: brew install ffmpeg. Ubuntu: sudo apt install ffmpeg.')
     nueva = not (RAIZ / 'datos/panel/ajustes.json').exists()
-    preparar_carpetas()
     if not python_local().is_file():
         venv.EnvBuilder(with_pip=True).create(RAIZ / '.venv')
-    env = entorno()
+    # El postinstall de npm ejecuta OpenCode para verificarlo. También necesita
+    # el estado aislado; no debe abrir la configuración global de la persona.
+    env = entorno_opencode()
     steps = [
         [str(python_local()), '-m', 'pip', 'install', '-r', str(RAIZ / 'requirements.txt')],
         ['npm', 'ci' if (RAIZ / 'package-lock.json').is_file() else 'install', '--no-audit', '--no-fund'],
@@ -36,7 +37,8 @@ def main():
     for step in steps:
         print('Instalando:', ' '.join(Path(x).name if '/' in x else x for x in step), flush=True)
         subprocess.run(step, cwd=RAIZ, env=env, check=True)
-    from entorno import entorno_opencode, opencode_local
+    # No dejar ajustes de una instalación incompleta si fallaron dependencias.
+    preparar_carpetas()
     subprocess.run([str(opencode_local()), '--version'], cwd=RAIZ, env=entorno_opencode(), check=True)
     modelo_cmd = [str(python_local()), str(RAIZ / 'scripts/modelos_opencode.py')]
     if nueva:
