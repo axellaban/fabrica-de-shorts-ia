@@ -766,6 +766,9 @@ def producir() -> int:
                 "conversacion": sesion_id, "fin": final.get("subtype"),
                 "error": bool(final.get("is_error")), "disponibilidad": bool(final.get('disponibilidad')),
                 "resultado": str(final.get("result") or "")[:400]}
+        if not es_claude and intento >= max_sesiones and not _hito(video, hasta) and not fila['error']:
+            fila.update(error=True, fin='incompleto',
+                        resultado=f'El modelo terminó {max_sesiones} sesiones sin completar la puerta {hasta}.')
         with libro.open("a", encoding="utf-8") as f:
             f.write(json.dumps(fila, ensure_ascii=False) + "\n")
         print(f"[{datetime.now():%H:%M:%S}] {nombre}: sesión {n} acabó ({fila['fin']}) en {fila['minutos']} min, {fila['turnos']} turnos"

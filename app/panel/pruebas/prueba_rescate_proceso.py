@@ -77,6 +77,14 @@ def main():
             assert quieto.returncode == 1 and ultima['error'] and ultima['fin'] == 'cortado'
             assert len(trabajos.lineas_json(app / 'videos/prueba-silencio/sesiones.jsonl')) == 1
             print('OK: el límite de tiempo también corta un CLI que no escribe ninguna línea.')
+            subprocess.run([sys.executable, str(app / 'fabrica.py'), 'nuevo', 'prueba-incompleto', '--idioma', 'es-AR',
+                            '--modelo', cadena[0], '--idea', 'Prueba de salida sin entregable'], check=True, capture_output=True)
+            parcial = subprocess.run([sys.executable, str(app / 'fabrica.py'), 'producir', 'prueba-incompleto',
+                                     '--max-sesiones', '1'], capture_output=True, timeout=10,
+                                    env={**os.environ,'FABRICA_PRUEBA_INCOMPLETO':'1'})
+            ultima = trabajos.lineas_json(app / 'videos/prueba-incompleto/sesiones.jsonl')[-1]
+            assert parcial.returncode == 1 and ultima['error'] and ultima['fin'] == 'incompleto'
+            print('OK: una salida exitosa del CLI sin entregable queda fallida y permite el rescate.')
         finally:
             if t.de(nombre).get('pid_vivo'):
                 t.detener(nombre, silencioso=True)

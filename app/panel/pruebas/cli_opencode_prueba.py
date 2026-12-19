@@ -15,6 +15,9 @@ modelo = sys.argv[sys.argv.index('-m') + 1]
 nombre = re.search(r'videos/([^/`]+)', sys.argv[-1]).group(1)
 video = raiz / 'videos' / nombre
 checkpoint = video / 'trabajo-conservado.txt'
+if os.environ.get('FABRICA_PRUEBA_INCOMPLETO') == '1':
+    print(json.dumps({'type':'step_finish','part':{'reason':'stop'},'sessionID':'incompleto'}),flush=True)
+    raise SystemExit(0)
 if modelo == 'opencode/primero-free':
     checkpoint.write_text('avance del primer modelo\n')
     if os.environ.get('FABRICA_PRUEBA_SILENCIO') == '1':
