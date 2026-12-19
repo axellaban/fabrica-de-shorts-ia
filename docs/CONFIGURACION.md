@@ -39,6 +39,9 @@ Los cinco ayudantes también tienen definiciones nativas en `app/.opencode/agent
 La comprobación del CLI verifica que OpenCode registre esos nombres como subagentes.
 Se usa la sintaxis propia de `task` y el modelo se hereda del director. Las
 definiciones de Claude permanecen en `.claude/agents/` para ese proveedor.
+El prompt del director indica corregir una vez los errores de ruta o parámetros
+del ayudante y, si persisten, completar esa parte directamente en la carpeta del
+video. No se amplían permisos ni se accede a carpetas ajenas para resolverlo.
 
 La cola conserva el rescate entre modelos gratuitos de OpenCode. Su configuración
 está en `datos/panel/ajustes.json`, sección `produccion.rescate_gratis`:

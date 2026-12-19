@@ -551,6 +551,9 @@ def comando_producir(modelo: str, esfuerzo: str | None, retomar: str | None, rai
         prompt += (f'\nDirectorio de trabajo de la fábrica: {Path(raiz).resolve()}. '
                    'Las rutas videos/, herramientas/, motor/ y .claude/ son relativas a ese directorio. '
                    f'En bash usa workdir="{Path(raiz).resolve()}". Resuelve todos los archivos del encargo desde allí.')
+        prompt += ('\nSi un ayudante falla por parámetros o una ruta inválida, corrige la llamada una vez. '
+                   'Si persiste, realiza esa parte directamente sobre los archivos del video y registra la limitación. '
+                   'Conserva los permisos: resuelve las rutas dentro del proyecto sin ampliar el acceso.')
         if m:
             cmd += ["-m", m]
         if retomar:
