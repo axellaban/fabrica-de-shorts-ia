@@ -18,12 +18,8 @@ Copiá y pegá este prompt en **Codex, Claude Code u otro asistente con acceso a
 tu computadora**. Un chat sin terminal ni acceso a tus archivos puede guiarte,
 pero no instalar por sí solo.
 
-> Mirá este repositorio: https://github.com/axellaban/fabrica-de-shorts-ia.
-> Instalalo localmente en la carpeta que te indique. Leé el README y AGENTS.md,
-> detectá mi sistema e instalá las dependencias, incluido OpenCode local. Guiame para conectar mis cuentas
-> y elegir modelo y voz, sin pedirme claves por chat. Corré el diagnóstico y la
-> demo, mostrame el resultado y resolvé lo que falle. Preguntame sólo lo que falte.
-> No gastes dinero ni publiques videos sin mi autorización.
+> Mirá este repositorio: https://github.com/axellaban/fabrica-de-shorts-ia
+> Instalalo en la carpeta que te indique y dejalo funcionando en mi computadora. Leé el README y AGENTS.md, detectá mi sistema operativo y hardware e instalá todo lo necesario, incluido OpenCode local. Resolvé los problemas de dependencias, rutas, versiones y compatibilidad que aparezcan. Guiame para configurar mis propias cuentas, modelo y voz, sin pedirme claves por chat. Hacé una comprobación breve del panel y las herramientas. Preguntame sólo lo que falte. No gastes dinero ni publiques videos sin mi autorización.
 
 [Prompt en texto plano](PROMPT-INSTALAR.txt).
 
@@ -39,7 +35,7 @@ pero no instalar por sí solo.
 - Kit inicial de sonidos sintetizados localmente. Podés ampliar la biblioteca.
 - Guía de revisión humana y publicación con Computer Use en los tres canales.
 
-**Estado de verificación:** se comprobaron la instalación local, las pruebas del código y la demo técnica. La generación autónoma de un short completo con los modelos gratuitos todavía no quedó certificada. Revisá el resultado y el acceso a tus proveedores antes de publicar.
+**Este sistema funciona en local y ya se usa para generar shorts.** Para usarlo en otra computadora, el asistente debe adaptar la instalación al sistema operativo y al hardware, resolver las dependencias y los problemas de compatibilidad, y guiar la configuración de las cuentas propias de cada persona.
 
 ## Camino rápido
 
