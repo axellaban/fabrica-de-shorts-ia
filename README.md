@@ -39,6 +39,8 @@ pero no instalar por sí solo.
 - Kit inicial de sonidos sintetizados localmente. Podés ampliar la biblioteca.
 - Guía de revisión humana y publicación con Computer Use en los tres canales.
 
+**Estado de verificación:** se comprobaron la instalación local, las pruebas del código y la demo técnica. La generación autónoma de un short completo con los modelos gratuitos todavía no quedó certificada. Revisá el resultado y el acceso a tus proveedores antes de publicar.
+
 ## Camino rápido
 
 macOS o Linux. En Windows, usar WSL2 con Ubuntu. Requiere **Python 3.12+,
