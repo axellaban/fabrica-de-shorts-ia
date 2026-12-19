@@ -548,6 +548,9 @@ def comando_producir(modelo: str, esfuerzo: str | None, retomar: str | None, rai
         prompt += ('\n\nOpenCode: los ayudantes están en .opencode/agents/. Para delegar, usa task con '
                    'description, prompt y subagent_type (verificador, constructor-plato, montador-acto, sonidista o critico). '
                    'No uses la sintaxis de Claude ni run_in_background. El ayudante hereda el modelo elegido.')
+        prompt += (f'\nDirectorio de trabajo de la fábrica: {Path(raiz).resolve()}. '
+                   'Las rutas videos/, herramientas/, motor/ y .claude/ son relativas a ese directorio. '
+                   f'En bash usa workdir="{Path(raiz).resolve()}". Resuelve todos los archivos del encargo desde allí.')
         if m:
             cmd += ["-m", m]
         if retomar:

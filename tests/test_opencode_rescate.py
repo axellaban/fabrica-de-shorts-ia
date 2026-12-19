@@ -39,6 +39,7 @@ class RescateOpenCode(unittest.TestCase):
         cmd, _ = ia.comando_producir('opencode:opencode/modelo-nuevo-free', '', None, Path('.'), 'prueba')
         self.assertIn('--print-logs', cmd)
         self.assertIn('--log-level', cmd)
+        self.assertIn(str(Path('.').resolve()), cmd[-1])
 
 
 if __name__ == '__main__':
