@@ -33,6 +33,10 @@ def main():
     child = ia._entorno_base('opencode')
     assert child['XDG_DATA_HOME'] == env['XDG_DATA_HOME']
     assert not any(k in child for k in ('OPENCODE_API_KEY', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY'))
+    agents = subprocess.run([str(exe), 'agent', 'list'], env=env, cwd=ROOT / 'app', capture_output=True, text=True, timeout=30)
+    assert agents.returncode == 0, agents.stderr[-500:]
+    for name in ('verificador', 'constructor-plato', 'montador-acto', 'sonidista', 'critico'):
+        assert name + ' (subagent)' in agents.stdout, f'OpenCode no registró al ayudante {name}'
     print('OK: OpenCode 1.19.6 local, argumentos compatibles, detección por la fábrica y datos propios.')
 
 

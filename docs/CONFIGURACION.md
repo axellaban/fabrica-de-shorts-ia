@@ -35,6 +35,11 @@ actual ni gratuidad perpetua. Verificá el catálogo y tu cuenta antes de produc
 
 ## Cambio automático
 
+Los cinco ayudantes también tienen definiciones nativas en `app/.opencode/agents/`.
+La comprobación del CLI verifica que OpenCode registre esos nombres como subagentes.
+Se usa la sintaxis propia de `task` y el modelo se hereda del director. Las
+definiciones de Claude permanecen en `.claude/agents/` para ese proveedor.
+
 La cola conserva el rescate entre modelos gratuitos de OpenCode. Su configuración
 está en `datos/panel/ajustes.json`, sección `produccion.rescate_gratis`:
 
@@ -55,6 +60,8 @@ y a la cadena, aunque no existieran cuando se publicó esta versión. Los errore
 de disponibilidad emitidos por stderr se registran y cortan la sesión; ante un
 rechazo explícito se puede rotar tras cinco segundos, sin esperar al atasco.
 Las sesiones mudas y demás fallos mantienen el intervalo mínimo de dos minutos.
+Un corte por tiempo termina el proceso del modelo actual y permite el rescate;
+no consume varias sesiones seguidas reintentando ese mismo modelo.
 Si la cadena gratuita ya no está disponible, actualizala; no usar modelos pagos
 como sustitución silenciosa.
 

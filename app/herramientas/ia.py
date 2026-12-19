@@ -545,6 +545,9 @@ def comando_producir(modelo: str, esfuerzo: str | None, retomar: str | None, rai
 
     if prov == "opencode":
         cmd = [exe, "--print-logs", "--log-level", "ERROR", "run", "--format", "json", "--dir", str(raiz)]
+        prompt += ('\n\nOpenCode: los ayudantes están en .opencode/agents/. Para delegar, usa task con '
+                   'description, prompt y subagent_type (verificador, constructor-plato, montador-acto, sonidista o critico). '
+                   'No uses la sintaxis de Claude ni run_in_background. El ayudante hereda el modelo elegido.')
         if m:
             cmd += ["-m", m]
         if retomar:

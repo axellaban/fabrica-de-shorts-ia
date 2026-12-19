@@ -71,10 +71,11 @@ def main():
             subprocess.run([sys.executable, str(app / 'fabrica.py'), 'nuevo', 'prueba-silencio', '--idioma', 'es-AR',
                             '--modelo', cadena[0], '--idea', 'Prueba de timeout sin salida'], check=True, capture_output=True)
             quieto = subprocess.run([sys.executable, str(app / 'fabrica.py'), 'producir', 'prueba-silencio',
-                                    '--max-min', '0.02', '--max-sesiones', '1'], capture_output=True, timeout=12,
+                                    '--max-min', '0.02', '--max-sesiones', '3'], capture_output=True, timeout=12,
                                    env={**os.environ, 'FABRICA_PRUEBA_SILENCIO': '1'})
             ultima = trabajos.lineas_json(app / 'videos/prueba-silencio/sesiones.jsonl')[-1]
             assert quieto.returncode == 1 and ultima['error'] and ultima['fin'] == 'cortado'
+            assert len(trabajos.lineas_json(app / 'videos/prueba-silencio/sesiones.jsonl')) == 1
             print('OK: el límite de tiempo también corta un CLI que no escribe ninguna línea.')
         finally:
             if t.de(nombre).get('pid_vivo'):

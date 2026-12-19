@@ -784,7 +784,8 @@ def producir() -> int:
             i_cuenta, retomar = i_cuenta + 1, None
             intento -= 1                                 # parar por un límite no gasta un intento: no ha fallado el vídeo
             continue
-        if not es_claude and fila["error"] and (fila['disponibilidad'] or SIN_CUPO.search(str(final.get("result") or ""))):
+        if not es_claude and fila["error"] and (fila['disponibilidad'] or SIN_CUPO.search(str(final.get("result") or ""))
+                                               or (prov == 'opencode' and final.get('subtype') == 'cortado')):
             print(f"    {ia.nombre_modelo(modelo)} no puede continuar: paro esta sesión para que el supervisor pruebe el siguiente gratuito.", flush=True)
             break
         # acabó su turno sin pasar la puerta (casi siempre, «a la espera» de algo): se le dice y sigue en la misma conversación
